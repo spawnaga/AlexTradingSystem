@@ -1,0 +1,195 @@
+<UserControl x:Class="AlexTradingSystem.Views.OrderEntryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:viewModels="clr-namespace:AlexTradingSystem.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900"
+             d:DataContext="{d:DesignInstance viewModels:OrderEntryViewModel}">
+
+    <!--
+    LEARNING NOTE: Order Entry View
+
+    This demonstrates:
+    - Form inputs with Material Design styling
+    - ComboBox for dropdown selections
+    - Button commands for actions
+    - Two-way data binding with UpdateSourceTrigger
+    -->
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER ==================== -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="Order Entry"
+                   Style="{StaticResource MaterialDesignHeadline4TextBlock}"
+                   Margin="0,0,0,20"/>
+
+        <!-- ==================== ORDER FORM ==================== -->
+        <materialDesign:Card Grid.Row="1" Grid.Column="0" Padding="20" Margin="0,0,10,0">
+            <StackPanel>
+
+                <TextBlock Text="New Order"
+                           Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                           Margin="0,0,0,20"/>
+
+                <!-- Symbol -->
+                <TextBox Text="{Binding Symbol, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Symbol (e.g., AAPL)"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Security Type -->
+                <ComboBox ItemsSource="{Binding SecurityTypes}"
+                          SelectedItem="{Binding SelectedSecurityType}"
+                          materialDesign:HintAssist.Hint="Security Type"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          Margin="0,0,0,16"/>
+
+                <!-- Action (Buy/Sell) -->
+                <ComboBox ItemsSource="{Binding Actions}"
+                          SelectedItem="{Binding SelectedAction}"
+                          materialDesign:HintAssist.Hint="Action"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          Margin="0,0,0,16"/>
+
+                <!-- Order Type -->
+                <ComboBox ItemsSource="{Binding OrderTypes}"
+                          SelectedItem="{Binding SelectedOrderType}"
+                          materialDesign:HintAssist.Hint="Order Type"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          Margin="0,0,0,16"/>
+
+                <!-- Quantity -->
+                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Quantity"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Limit Price -->
+                <TextBox Text="{Binding LimitPrice, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Limit Price"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Stop Price -->
+                <TextBox Text="{Binding StopPrice, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Stop Price (for Stop orders)"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Quote Display -->
+                <Border Background="#20808080" CornerRadius="4" Padding="12" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="Bid" FontSize="10" Foreground="Gray" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding BidPrice, StringFormat=N2}"
+                                       FontSize="14" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="Last" FontSize="10" Foreground="Gray" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LastPrice, StringFormat=N2}"
+                                       FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="Ask" FontSize="10" Foreground="Gray" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding AskPrice, StringFormat=N2}"
+                                       FontSize="14" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Command="{Binding GetQuoteCommand}"
+                            Content="Get Quote"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            Margin="0,0,10,0"/>
+
+                    <Button Command="{Binding SubmitOrderCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Send" Margin="0,0,8,0"/>
+                            <TextBlock Text="Submit Order"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Status Message -->
+                <TextBlock Text="{Binding StatusMessage}"
+                           Margin="0,16,0,0"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource MaterialDesign.Brush.Primary}"/>
+
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- ==================== OPEN ORDERS ==================== -->
+        <materialDesign:Card Grid.Row="1" Grid.Column="1" Padding="20" Margin="10,0,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Open Orders"
+                           Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                           Margin="0,0,0,16"/>
+
+                <Button Grid.Row="1"
+                        Command="{Binding CancelAllOrdersCommand}"
+                        Content="Cancel All Orders"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,16"/>
+
+                <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding OpenOrders}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding OrderId}" Width="50"/>
+                        <DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" Width="70"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+                        <DataGridTextColumn Header="Filled" Binding="{Binding Filled}" Width="60"/>
+                        <DataGridTextColumn Header="Remaining" Binding="{Binding Remaining}" Width="70"/>
+
+                        <DataGridTemplateColumn Header="" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                                            Command="{Binding DataContext.CancelOrderCommand,
+                                                      RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="Cancel Order">
+                                        <materialDesign:PackIcon Kind="Cancel" Width="18" Height="18"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </materialDesign:Card>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <LangVersion>12</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UseWPF>true</UseWPF>
+        <ApplicationIcon></ApplicationIcon>
+        <AssemblyName>AlexTradingSystem</AssemblyName>
+        <RootNamespace>AlexTradingSystem</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- MVVM Toolkit - simplifies MVVM pattern -->
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+        <PackageReference Include="InteractiveBrokers.TwsClient" Version="1.0.755" />
+
+        <!-- Material Design - modern UI look -->
+        <PackageReference Include="MaterialDesignThemes" Version="5.1.0" />
+
+        <!-- LiveCharts2 - financial charts -->
+        <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc3.3" />
+
+        <!-- Dependency Injection -->
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+
+        <!-- Logging -->
+        <PackageReference Include="Serilog" Version="4.0.2" />
+        <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    </ItemGroup>
+
+    <!--
+    LEARNING NOTE: Interactive Brokers API
+
+    The official IB TWS API is not on NuGet. To use it:
+    1. Download TWS API from: https://www.interactivebrokers.com/en/trading/ib-api.php
+    2. Extract and find the CSharpAPI folder
+    3. Either:
+       a) Add as a project reference in Rider (recommended)
+       b) Or compile the DLL and reference it here
+
+    For now, we've created a mock IBService that simulates the API.
+    This lets you develop and test the UI without IB connected.
+    -->
+
+</Project>

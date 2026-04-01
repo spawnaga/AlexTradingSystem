@@ -1,0 +1,215 @@
+<UserControl x:Class="AlexTradingSystem.Views.AccountView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:viewModels="clr-namespace:AlexTradingSystem.ViewModels"
+             xmlns:converters="clr-namespace:AlexTradingSystem.Converters"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900"
+             d:DataContext="{d:DesignInstance viewModels:AccountViewModel}">
+
+    <UserControl.Resources>
+        <converters:PnLColorConverter x:Key="PnLColorConverter"/>
+    </UserControl.Resources>
+
+    <!--
+    LEARNING NOTE: Account View
+
+    Displays comprehensive account information from IB.
+    Demonstrates:
+    - Complex layout with multiple cards
+    - Grouped information display
+    - Currency formatting
+    -->
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ==================== HEADER ==================== -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                <TextBlock Text="Account"
+                           Style="{StaticResource MaterialDesignHeadline4TextBlock}"/>
+                <TextBlock Text="{Binding AccountId, StringFormat=' ({0})'}"
+                           Style="{StaticResource MaterialDesignHeadline4TextBlock}"
+                           Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+
+                <Button Command="{Binding RefreshAccountCommand}"
+                        Style="{StaticResource MaterialDesignIconButton}"
+                        Margin="20,0,0,0"
+                        ToolTip="Refresh">
+                    <materialDesign:PackIcon Kind="Refresh"/>
+                </Button>
+            </StackPanel>
+
+            <!-- ==================== CORE VALUES ==================== -->
+            <materialDesign:Card Grid.Row="1" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Core Values"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,0,0,16"/>
+
+                    <UniformGrid Columns="4">
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Net Liquidation"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding NetLiquidation, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Equity with Loan"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding EquityWithLoanValue, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Total Cash"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding TotalCashValue, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Settled Cash"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding SettledCash, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- ==================== BUYING POWER & MARGIN ==================== -->
+            <materialDesign:Card Grid.Row="2" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Buying Power &amp; Margin"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,0,0,16"/>
+
+                    <UniformGrid Columns="4">
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Buying Power"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding BuyingPower, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Primary}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Initial Margin"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding InitialMargin, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Maintenance Margin"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding MaintenanceMargin, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Excess Liquidity"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding ExcessLiquidity, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- ==================== P&L & POSITIONS ==================== -->
+            <materialDesign:Card Grid.Row="3" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="P&amp;L &amp; Position Values"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,0,0,16"/>
+
+                    <UniformGrid Columns="4">
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Unrealized P&amp;L"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding UnrealizedPnL, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+                                       Foreground="{Binding UnrealizedPnL, Converter={StaticResource PnLColorConverter}}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Realized P&amp;L"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding RealizedPnL, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,20,16">
+                            <TextBlock Text="Stock Market Value"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding StockMarketValue, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Option Market Value"
+                                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                                       Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                            <TextBlock Text="{Binding OptionMarketValue, StringFormat=C2}"
+                                       Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- ==================== ALL ACCOUNT DATA ==================== -->
+            <materialDesign:Card Grid.Row="4" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="All Account Data"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,0,0,16"/>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding AllSummaryItems}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              MaxHeight="300">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tag" Binding="{Binding Tag}" Width="200"/>
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="150"/>
+                            <DataGridTextColumn Header="Currency" Binding="{Binding Currency}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </materialDesign:Card>
+
+        </Grid>
+    </ScrollViewer>
+</UserControl>

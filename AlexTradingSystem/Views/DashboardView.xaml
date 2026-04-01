@@ -1,0 +1,188 @@
+<UserControl x:Class="AlexTradingSystem.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:viewModels="clr-namespace:AlexTradingSystem.ViewModels"
+             xmlns:converters="clr-namespace:AlexTradingSystem.Converters"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900"
+             d:DataContext="{d:DesignInstance viewModels:DashboardViewModel}">
+
+    <!--
+    LEARNING NOTE: UserControl is a reusable piece of UI
+
+    Key concepts:
+    - UserControl vs Window: UserControl is embedded in a Window
+    - d:DesignInstance: Enables IntelliSense for bindings at design time
+    - materialDesign:Card: A Material Design styled container with shadow
+    -->
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>      <!-- Header -->
+            <RowDefinition Height="Auto"/>      <!-- Account Summary Cards -->
+            <RowDefinition Height="*"/>         <!-- Watchlist -->
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER ==================== -->
+        <TextBlock Grid.Row="0"
+                   Text="Dashboard"
+                   Style="{StaticResource MaterialDesignHeadline4TextBlock}"
+                   Margin="0,0,0,20"/>
+
+        <!-- ==================== ACCOUNT SUMMARY CARDS ==================== -->
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,20">
+
+            <!-- Net Liquidation Card -->
+            <materialDesign:Card Margin="5" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Net Liquidation"
+                               Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                    <TextBlock Text="{Binding NetLiquidation, StringFormat=C2}"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Buying Power Card -->
+            <materialDesign:Card Margin="5" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Buying Power"
+                               Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                    <TextBlock Text="{Binding BuyingPower, StringFormat=C2}"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Cash Balance Card -->
+            <materialDesign:Card Margin="5" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Cash Balance"
+                               Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                    <TextBlock Text="{Binding TotalCashValue, StringFormat=C2}"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Unrealized P&L Card -->
+            <materialDesign:Card Margin="5" Padding="16">
+                <materialDesign:Card.Resources>
+                    <converters:PnLColorConverter x:Key="PnLColorConverter"/>
+                </materialDesign:Card.Resources>
+                <StackPanel>
+                    <TextBlock Text="Unrealized P&amp;L"
+                               Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                    <TextBlock Text="{Binding UnrealizedPnL, StringFormat=C2}"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Foreground="{Binding UnrealizedPnL, Converter={StaticResource PnLColorConverter}}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Realized P&L Card -->
+            <materialDesign:Card Margin="5" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Realized P&amp;L"
+                               Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Foreground.Light}"/>
+                    <TextBlock Text="{Binding RealizedPnL, StringFormat=C2}"
+                               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+        </UniformGrid>
+
+        <!-- ==================== WATCHLIST ==================== -->
+        <materialDesign:Card Grid.Row="2" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Watchlist Header -->
+                <TextBlock Grid.Row="0"
+                           Text="Watchlist"
+                           Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                           Margin="0,0,0,16"/>
+
+                <!-- Add Symbol Input -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                    <TextBox Text="{Binding NewSymbol, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="Symbol"
+                             Width="150"
+                             Margin="0,0,10,0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Return" Command="{Binding AddToWatchlistCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <Button Command="{Binding AddToWatchlistCommand}"
+                            Style="{StaticResource MaterialDesignFlatButton}"
+                            Content="Add"/>
+                </StackPanel>
+
+                <!-- Watchlist DataGrid -->
+                <!--
+                LEARNING NOTE: DataGrid automatically creates columns from bound data
+                - AutoGenerateColumns="False" lets us define columns manually
+                - ItemsSource binds to the ObservableCollection
+                -->
+                <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding Watchlist}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          HeadersVisibility="Column">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Symbol"
+                                            Binding="{Binding Symbol}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Name"
+                                            Binding="{Binding Name}"
+                                            Width="150"/>
+
+                        <DataGridTextColumn Header="Last"
+                                            Binding="{Binding LastPrice, StringFormat=N2}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Bid"
+                                            Binding="{Binding Bid, StringFormat=N2}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Ask"
+                                            Binding="{Binding Ask, StringFormat=N2}"
+                                            Width="80"/>
+
+                        <DataGridTemplateColumn Header="" Width="60">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                                            Command="{Binding DataContext.RemoveFromWatchlistCommand,
+                                                      RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="Remove">
+                                        <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </materialDesign:Card>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet search:*)",
+      "WebSearch",
+      "Bash(dotnet add package:*)",
+      "Bash(del \"C:\\\\Users\\\\alial\\\\RiderProjects\\\\AlexTradingSystem\\\\AlexTradingSystem\\\\IB\\\\IBClient.cs\")",
+      "Bash(del \"C:\\\\Users\\\\alial\\\\RiderProjects\\\\AlexTradingSystem\\\\AlexTradingSystem\\\\IB\\\\IBTypes.cs\")",
+      "Bash(dotnet nuget search:*)",
+      "WebFetch(domain:www.nuget.org)",
+      "Bash(dotnet remove:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(git add:*)"
+    ]
+  }
+}

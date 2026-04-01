@@ -1,0 +1,89 @@
+<UserControl x:Class="AlexTradingSystem.Views.ChartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             xmlns:viewModels="clr-namespace:AlexTradingSystem.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900"
+             d:DataContext="{d:DesignInstance viewModels:ChartViewModel}">
+
+    <!--
+    LEARNING NOTE: Chart View using LiveCharts2
+
+    LiveCharts2 is a modern charting library:
+    - CartesianChart: For line, bar, candlestick charts
+    - PieChart: For pie/donut charts
+    - GeoMap: For geographic visualizations
+
+    The chart binds to Series, XAxes, and YAxes properties in the ViewModel.
+    -->
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER ==================== -->
+        <TextBlock Grid.Row="0"
+                   Text="Charts"
+                   Style="{StaticResource MaterialDesignHeadline4TextBlock}"
+                   Margin="0,0,0,20"/>
+
+        <!-- ==================== CHART CONTROLS ==================== -->
+        <materialDesign:Card Grid.Row="1" Padding="16" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+
+                <!-- Symbol Input -->
+                <TextBox Text="{Binding Symbol, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Symbol"
+                         Width="100"
+                         Margin="0,0,16,0">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Return" Command="{Binding LoadChartDataCommand}"/>
+                    </TextBox.InputBindings>
+                </TextBox>
+
+                <!-- Time Frame Selection -->
+                <ComboBox ItemsSource="{Binding TimeFrames}"
+                          SelectedItem="{Binding SelectedTimeFrame}"
+                          materialDesign:HintAssist.Hint="Time Frame"
+                          Width="100"
+                          Margin="0,0,16,0"/>
+
+                <!-- Load Data Button -->
+                <Button Command="{Binding LoadChartDataCommand}"
+                        Content="Load Data"
+                        Style="{StaticResource MaterialDesignRaisedButton}"/>
+
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- ==================== CHART ==================== -->
+        <materialDesign:Card Grid.Row="2" Padding="16">
+
+            <!--
+            LEARNING NOTE: LiveCharts CartesianChart
+
+            - Series: The data to display (candlesticks, lines, etc.)
+            - XAxes/YAxes: Axis configuration (labels, range, etc.)
+            - ZoomMode: Enables mouse wheel zoom
+
+            The chart automatically updates when the bound collections change.
+            -->
+            <lvc:CartesianChart
+                Series="{Binding Series}"
+                XAxes="{Binding XAxes}"
+                YAxes="{Binding YAxes}"
+                ZoomMode="Both"
+                TooltipPosition="Top">
+            </lvc:CartesianChart>
+
+        </materialDesign:Card>
+
+    </Grid>
+</UserControl>
